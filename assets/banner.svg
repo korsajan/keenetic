@@ -1,0 +1,43 @@
+<svg fill="none" viewBox="0 0 800 200" width="800" height="200" xmlns="http://www.w3.org/2000/svg">
+    <foreignObject width="100%" height="100%">
+        <div xmlns="http://www.w3.org/1999/xhtml">
+            <style>
+                @keyframes blink {
+                0%, 50% { opacity: 1; }
+                51%, 100% { opacity: 0; }
+                }
+
+                .terminal {
+                width: 800px;
+                height: 200px;
+                background: #1e1e2e;
+                font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 28px;
+                color: #cdd6f4;
+                }
+
+                .prompt { color: #89b4fa; }
+                .command { color: #a6e3a1; font-weight: 500; }
+
+                .cursor {
+                display: inline-block;
+                width: 12px;
+                height: 28px;
+                background: #cdd6f4;
+                margin-left: 8px;
+                animation: blink 1s step-end infinite;
+                }
+            </style>
+
+            <div class="terminal">
+                <span class="prompt">$</span>
+                <span> </span>
+                <span class="command">go keenetic</span>
+                <span class="cursor"></span>
+            </div>
+        </div>
+    </foreignObject>
+</svg>
