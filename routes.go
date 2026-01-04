@@ -21,9 +21,12 @@ type (
 	}
 	Route struct {
 		Host      string `json:"host"`
-		Network   string `json:"network,omitempty"`
+		Mask      string `json:"mask,omitzero"`
+		Network   string `json:"network,omitzero"`
 		Gateway   string `json:"gateway"`
 		Interface string `json:"interface"`
+		Comment   string `json:"comment"`
+		Reject    bool   `json:"reject"`
 		Auto      bool   `json:"auto"`
 		No        bool   `json:"no,omitempty"`
 	}
