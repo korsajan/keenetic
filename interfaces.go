@@ -21,6 +21,7 @@ type Interface struct {
 	State            string     `json:"state,omitempty"`
 	MTU              int        `json:"mtu,omitempty"`
 	TxQueueLength    int        `json:"tx-queue-length,omitempty"`
+	AdminOnly        bool       `json:"admin-only"`
 	Address          string     `json:"address,omitempty"`
 	Mask             string     `json:"mask,omitempty"`
 	Uptime           int        `json:"uptime,omitempty"`
@@ -57,8 +58,14 @@ type Interface struct {
 	Via              string     `json:"via,omitempty"`
 	LocalEndpoint    string     `json:"local-endpoint-address,omitempty"`
 	RemoteEndpoint   string     `json:"remote-endpoint-address,omitempty"`
+	Fail             string     `json:"fail,omitempty"`
+	LastChange       string     `json:"last-change,omitempty"`
 	Bridge           BridgeInfo `json:"bridge,omitempty"`
-	Summary          Summary    `json:"summary"`
+
+	Wireguard *WireguardStatus `json:"wireguard,omitempty"`
+	Details   LayerDetails     `json:"details,omitempty"`
+
+	Summary Summary `json:"summary"`
 }
 
 type IPv6Info struct {
@@ -87,12 +94,43 @@ type Summary struct {
 	Layer LayerStatus `json:"layer"`
 }
 
+type LayerDetails map[string]LayerDetail
+
+type LayerDetail struct {
+	Layer  string `json:"layer"`
+	Status string `json:"status"` // "running" | "pending" | "connecting" | "disabled"
+	Age    int    `json:"age"`
+}
+
 type LayerStatus struct {
 	Conf string `json:"conf"`
 	Link string `json:"link"`
 	IPv4 string `json:"ipv4,omitempty"`
 	IPv6 string `json:"ipv6,omitempty"`
 	Ctrl string `json:"ctrl,omitempty"`
+}
+
+type WireguardStatus struct {
+	PublicKey  string          `json:"public-key"`
+	ListenPort int             `json:"listen-port"`
+	Status     string          `json:"status"`
+	Peers      []WireguardPeer `json:"peer"`
+}
+
+type WireguardPeer struct {
+	PublicKey      string `json:"public-key"`
+	Description    string `json:"description"`
+	LocalPort      int    `json:"local-port"`
+	RemotePort     int    `json:"remote-port"`
+	Via            string `json:"via"`
+	LocalEndpoint  string `json:"local-endpoint-address"`
+	RemoteEndpoint string `json:"remote-endpoint-address"`
+	RxBytes        int64  `json:"rxbytes"`
+	TxBytes        int64  `json:"txbytes"`
+	LastHandshake  int    `json:"last-handshake"`
+	Online         bool   `json:"online"`
+	Enabled        bool   `json:"enabled"`
+	FwMark         int64  `json:"fwmark"`
 }
 
 func (c *Client) GetInterfaces(ctx context.Context) (iter.Seq[Interface], error) {
